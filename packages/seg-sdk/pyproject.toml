@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "seg-inference-sdk"
+version = "0.10.0"
+description = "Python SDK for Seg-Studio real-time inference API"
+license = "Apache-2.0"
+requires-python = ">=3.8"
+dependencies = ["requests>=2.25"]
+
+[project.optional-dependencies]
+ws = ["websocket-client>=1.0"]
+async = ["httpx>=0.24", "websockets>=11"]
+runtime = ["numpy>=1.24", "onnxruntime>=1.16", "scipy>=1.10", "pillow>=9"]
+openvino = ["numpy>=1.24", "openvino>=2024.0", "scipy>=1.10", "pillow>=9"]
+coreml = ["numpy>=1.24", "coremltools>=7.0", "scipy>=1.10", "pillow>=9"]
+all = ["websocket-client>=1.0", "httpx>=0.24", "websockets>=11",
+       "numpy>=1.24", "onnxruntime>=1.16", "scipy>=1.10", "pillow>=9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["seg_sdk"]

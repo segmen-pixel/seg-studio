@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>0.10.0</Version>
+    <Description>Image files for SegStudio.Runtime: decode PNG and JPEG with SkiaSharp, save masks.</Description>
+    <Authors>Seg-Studio contributors</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="4.154.0" />
+    <ProjectReference Include="..\SegStudio.Runtime\SegStudio.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.10.0</Version>
+    <Description>Run an exported Seg-Studio OpenVINO package (Intel CPU, GPU, NPU) and get the results tab's mask.</Description>
+    <Authors>Seg-Studio contributors</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- No package: OpenVINO's own C library (openvino_c), found on the system's search path or at
+         OpenVinoLibrary.Path, from the OpenVINO runtime archive or the openvino Python wheel. -->
+    <ProjectReference Include="..\SegStudio.Runtime\SegStudio.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>

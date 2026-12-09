@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>0.10.0</Version>
+    <Description>Run an exported Seg-Studio model with ONNX Runtime and get the results tab's mask.</Description>
+    <Authors>Seg-Studio contributors</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The API only: the application picks the native build, Microsoft.ML.OnnxRuntime (CPU) or
+         Microsoft.ML.OnnxRuntime.Gpu (CUDA), so the library does not decide it. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.31.1" />
+  </ItemGroup>
+
+</Project>
