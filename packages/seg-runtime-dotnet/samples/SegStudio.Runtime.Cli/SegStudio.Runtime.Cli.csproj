@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>segrun</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.31.1" />
+    <ProjectReference Include="..\..\src\SegStudio.Runtime\SegStudio.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\SegStudio.Runtime.Imaging\SegStudio.Runtime.Imaging.csproj" />
+    <ProjectReference Include="..\..\src\SegStudio.Runtime.OpenVino\SegStudio.Runtime.OpenVino.csproj" />
+  </ItemGroup>
+
+</Project>

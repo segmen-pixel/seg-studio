@@ -1,0 +1,22 @@
+# uv override file (passed via `--override overrides.txt`, see the
+# requirements*.in headers and .github/workflows/lockfile-drift.yml).
+# An override REPLACES every requirement on the named package across the
+# whole resolution — use sparingly and document each entry.
+
+# supervision (rfdetr core dep) requires the GUI cv2 build (opencv-python),
+# but we already ship opencv-python-headless and BOTH wheels own the cv2/
+# package — installing the two together makes the import nondeterministic
+# and drags GUI/X11 bits into a server install. The headless build satisfies
+# `import cv2` for supervision, so the GUI requirement is disabled with a
+# never-true marker (python_version < '3' is false on every supported env).
+opencv-python ; python_version < '3'
+
+# rfdetr 1.13 asks for pyDeprecate >=0.12,<0.17, and supervision 0.29 (an
+# rfdetr core dep) for <0.10. The supervision releases that accept 0.12+
+# (0.30 and later) add PyAV, whose wheels carry FFmpeg. supervision uses the
+# package for deprecation decorators on functions rfdetr does not call, with
+# arguments 0.16 still takes (target, deprecated_in, remove_in,
+# args_mapping, TargetMode, void); with it installed supervision imports, and
+# rfdetr trains, predicts and exports. So the one version both can use is
+# set here.
+pydeprecate>=0.12,<0.17

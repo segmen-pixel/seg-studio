@@ -1,0 +1,79 @@
+{
+ "schema": "seg-studio/inference-recipe",
+ "version": 3,
+ "task": "instance_segmentation",
+ "model": {
+  "file": "model.onnx",
+  "format": "onnx",
+  "precision": "fp32",
+  "input": "input",
+  "outputs": {
+   "boxes": "dets",
+   "logits": "labels",
+   "masks": "masks"
+  },
+  "layout": "NCHW",
+  "channels": 3,
+  "input_size": 64,
+  "num_queries": 8,
+  "num_label_columns": 3,
+  "mask_size": 16
+ },
+ "preprocess": {
+  "color_order": "RGB",
+  "divisor": 255.0,
+  "resize": "bilinear_antialias",
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ]
+ },
+ "tiling": {
+  "patch_size": 64,
+  "stride": 48,
+  "pad": "mirror",
+  "seam_margin": 1.0,
+  "object_span_px": 60,
+  "fragment_share": 0.1,
+  "merge_iou": 0.5
+ },
+ "decision": {
+  "threshold": 0.4,
+  "num_select": 20,
+  "mask_logit_threshold": 0.0
+ },
+ "dedup": {
+  "iou": 0.5
+ },
+ "category_to_class": {
+  "1": 4,
+  "2": 5
+ },
+ "default_class": 4,
+ "classes": [
+  {
+   "id": 4,
+   "name": "screw",
+   "color": [
+    213,
+    94,
+    0
+   ]
+  },
+  {
+   "id": 5,
+   "name": "nut",
+   "color": [
+    0,
+    114,
+    178
+   ]
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Segmen-Pixel and Seg-Studio contributors */
+
+/* The Assist tab: a conversation, the pictures the model was shown, and four
+   controls. Laid out as a column that fills the panel, so the log scrolls and
+   the box you type in stays where your hands are. */
+
+.assist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;                 /* so the log, not the panel, does the scrolling */
+  padding: 12px 16px 16px;
+}
+
+.assist-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.assist-log {
+  flex: 1 1 auto;
+  min-height: 160px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 10px);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assist-entry {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* Left and right the way a chat reads: the model speaks on the left, the person
+   on the right. The run's machinery -- tool calls, the pictures it was shown,
+   notes about trimming -- is nobody's speech, so it runs down the middle, small,
+   where it does not read as something that was said. */
+.assist-entry.assist-theirs,
+.assist-entry.assist-mine {
+  max-width: 84%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.assist-entry.assist-theirs {
+  align-self: flex-start;
+  background: var(--panel-2);
+  border-bottom-left-radius: 4px;
+}
+
+.assist-entry.assist-mine {
+  align-self: flex-end;
+  background: var(--accent-soft, var(--panel-2));
+  border-bottom-right-radius: 4px;
+}
+
+.assist-entry.assist-note {
+  align-self: center;
+  width: 100%;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* A picture is shown to the model, so it belongs on the model's side even
+   though it is not speech; centred it would be cropped by the narrow middle. */
+.assist-entry.assist-image { align-self: flex-start; width: auto; }
+
+.assist-entry p { margin: 0; }
+.assist-entry code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--panel-2);
+}
+
+/* A picture the model was shown. Bounded, because what it sees is up to
+   1344x896 and the panel is not. */
+.assist-conn { font-size: 12px; }
+.assist-model { font-size: 12px; max-width: 45%; }
+.assist-kind { font-size: 12px; max-width: 30%; }
+
+/* Top-left, because the panel is anchored bottom-right: the two free edges are
+   the ones that grow, and the grip belongs on the corner where they meet. It
+   is drawn in the muted ink, not the border's colour, so it can be found. */
+.assist-dock-grip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, var(--muted) 0 32%, transparent 32%);
+  opacity: 0.55;
+  z-index: 2;
+}
+
+.assist-dock-grip:hover { opacity: 1; }
+
+/* The free edges themselves, one size each: the corner alone was a 16px
+   target, and an edge is where a window is pulled from. Over the bar's top
+   few pixels, as a window's edge is over its title. */
+.assist-dock-edge { position: absolute; z-index: 1; touch-action: none; }
+.assist-dock-edge-top { top: 0; left: 0; right: 0; height: 5px; cursor: ns-resize; }
+.assist-dock-edge-left { top: 0; bottom: 0; left: 0; width: 5px; cursor: ew-resize; }
+
+.assist-entry figure { margin: 0; }
+.assist-entry img {
+  display: block;
+  cursor: zoom-in;
+  max-width: min(100%, 260px);
+  max-height: 92px;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--border);
+}
+.assist-entry figcaption { font-size: 12px; margin-top: 4px; }
+
+/* Clicked open: as much of it as the panel can hold. */
+.assist-entry figure.wide img {
+  cursor: zoom-out;
+  max-width: 100%;
+  max-height: min(60vh, 520px);
+}
+
+.assist-question {
+  padding: 8px 10px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--panel-2);
+  border-left: 3px solid var(--accent-2);
+}
+
+/* The answers of the question a reply is waiting on, as buttons under it.
+   Plain buttons in the panel's own colours: which one is which is read off
+   its words, never off a colour. */
+.assist-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.assist-choices button { font-size: 12px; }
+
+/* Who walks the parts: a small choice of two beside the others under the box. */
+.assist-driver { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+
+.assist .error { color: var(--danger); }
+
+/* Something went wrong with the model server: what, what to do, where. It
+   was drawn with the accent's line and read as one more hint; the triangle
+   says it now, and the danger colour repeats it. */
+.assist-problem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-md, 10px);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+
+.assist-problem p { margin: 0; }
+.assist-problem-what { color: var(--danger); font-weight: 600; }
+.assist-problem-place { font-size: 12px; overflow-wrap: anywhere; }
+
+.assist-problem-detail {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.assist .assist-problem button {
+  align-self: flex-start;
+  margin-top: 4px;
+  min-height: 28px;
+  padding: 4px 14px;
+  font-size: 12px;
+}
+
+/* A refused tool call. It reads as a line of the conversation rather than as a
+   note down the middle, because it is the answer to what the run just tried --
+   and because the same refusal again and again, folded away behind a toggle,
+   is what a stuck run used to look like from here.
+   The triangle carries the meaning as well as the colour: red and green are
+   not what this has to be told apart by. */
+.assist-failed {
+  color: var(--danger);
+  padding: 6px 10px;
+  border-radius: var(--radius-md, 10px);
+  border-left: 3px solid var(--danger);
+  background: var(--panel-2);
+}
+
+.assist-failed code { color: inherit; font-weight: 600; }
+
+/* One of the steps before labelling, answered. Numbered, because the point of
+   reading it is knowing how far in the run is. */
+.assist-entry.assist-step {
+  padding: 8px 10px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--panel-2);
+  border-left: 3px solid var(--accent);
+}
+
+.assist-step-head {
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.assist-entry.assist-step p { margin: 0; }
+
+/* The dry run against an image somebody already labelled. */
+.assist-rehearsal {
+  padding: 8px 10px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--panel-2);
+  border-left: 3px solid var(--accent-2);
+}
+
+.assist-rehearsal-bad {
+  border-left-color: var(--danger);
+  color: var(--danger);
+}
+
+.assist-reply { display: flex; gap: 8px; }
+.assist-reply input { flex: 1 1 auto; }
+
+.assist-label { font-size: 13px; color: var(--muted); }
+
+.assist textarea {
+  /* The box you type in must not be the thing that collapses when the log
+     grows. A textarea defaults to overflow:auto, so its automatic minimum
+     size inside a flex column is zero -- it is the only item here without a
+     floor, so every pixel the log overflows by is taken out of it. Give it a
+     floor and take it out of the shrink pool; the log above is what scrolls. */
+  flex: 0 0 auto;
+  min-height: 52px;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+
+/* At the foot: what can be done now, then what the next run is set to.
+   The buttons of the first row are one size, smaller than a dialog's. */
+.assist-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assist-actions-go { display: flex; gap: 8px; margin-left: auto; }
+
+.assist .assist-actions button {
+  min-height: 30px;
+  padding: 5px 16px;
+  font-size: 13px;
+}
+
+.assist-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.assist-options label { display: flex; align-items: center; gap: 5px; color: var(--ink); }
+.assist-options label:has(input:disabled) { color: var(--muted); }
+
+
+/* The dock: a button in the corner of the labelling screen, and the panel it
+   opens. Fixed rather than in the flow, so the annotator's own layout -- which
+   fills its panel and does its own measuring -- is not disturbed by a panel
+   appearing beside it. */
+
+/* The bottom-right corner belongs to .fab-stack (components.css:286): a fixed
+   column at right:20 bottom:20 with z-index 1200. It was described here as 52px
+   wide, and moving this pill to right:84 was enough to clear it -- until the
+   toasts moved in. .tabs-status lives in that same stack at up to 600px wide and
+   the stack is align-items:flex-end, so a toast reaches six hundred pixels
+   leftward from the right edge and paints over anything below z-index 1200 on
+   its way. right:84 was inside that. The corner is not 52px wide; it is as wide
+   as the longest message, which is not a number this file can hold.
+
+   So the dock sits on the left instead, where nothing else is fixed. */
+.assist-steps-toggle {
+  align-self: flex-start;
+  margin: 0 0 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--muted, #9aa);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.assist-steps-toggle:hover { color: var(--ink); border-color: var(--accent); }
+
+.assist-dock {
+  position: fixed;
+  right: 84px;
+  bottom: 62px;
+  z-index: 39;
+  width: min(440px, calc(100vw - 36px));
+  /* The window is the only limit: a cap at 72% of it stopped a panel dragged
+     taller from getting any taller, and the conversation is what needs room. */
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--panel);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+  overflow: hidden;
+}
+
+.assist-dock-bar {
+  /* The handle: drag the panel by its bar, double-click to send it home. */
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+  font-size: 13px;
+}
+
+.assist-dock-title { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+/* What the run is doing. The mark before the word says which state it is;
+   the colour only repeats it. */
+.assist-state {
+  padding: 1px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assist-state-running { border-color: transparent; background: var(--accent-2); color: #fff; }
+.assist-state-paused { color: var(--ink); }
+.assist-state-waiting { border-color: var(--danger); color: var(--danger); font-weight: 600; }
+
+/* Fold and close: the dialogs' x, in a target a pointer can find. */
+.assist-dock-bar .assist-dock-icon {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.assist-dock-bar .assist-dock-icon:hover { background: var(--border); color: var(--ink); }
+.assist-dock-fold { margin-left: auto; }
+
+/* The fold button's arrow, drawn rather than typed: the font's small
+   triangle was a speck at any size. Down folds the panel to its foot; a
+   folded panel's points up, to open it again. */
+.assist-dock-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.assist-dock-folded .assist-dock-chevron { transform: translateY(2px) rotate(-135deg); }
+
+/* Folded: the bar alone, at the foot of where the panel was. The panel
+   inside stays mounted, so a run it is following goes on being followed. */
+.assist-dock-folded .assist-dock-bar { border-bottom: none; }
+.assist-dock-folded .assist { display: none; }
+
+/* Inside the dock the conversation is the tall part, so it gets the height
+   and the picture gets less of it. */
+.assist-dock .assist { padding: 10px 12px 12px; min-height: 0; }
+.assist-dock .assist-log { min-height: 120px; }
+.assist-dock .assist-entry figure.wide img { max-height: min(46vh, 420px); }
+
+/* The notice before a run sends anything (SendNotice), a dialog as the Annotate screen's others are. */
+.modal-content.assist-notice {
+  width: 520px;
+  max-width: calc(100vw - 32px);
+}
+
+.assist-notice h3 { margin: 0 0 12px; }
+.assist-notice p { margin: 0 0 10px; line-height: 1.6; }
+
+.assist-notice-to {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.assist-notice-to dt { font-size: 12px; color: var(--muted); }
+.assist-notice-to dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+
+.assist-notice-where { padding-left: 10px; border-left: 3px solid var(--border); }
+.assist-notice-remote, .assist-notice-unknown { border-left-color: var(--danger); font-weight: 600; }
+
+.assist-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
